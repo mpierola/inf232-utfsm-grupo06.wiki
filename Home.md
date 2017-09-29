@@ -112,7 +112,63 @@ yum clean all
 ```
 
 # Configuración de OpenSSH server
+
+## Modificar configuración
+
+Para permitir el acceso unicamente mediante ssh se debe modificar el archivo `sshd_config`
+```vim /etc/ssh/sshd_config
+```
+Se debe modificar la línea `PasswordAuthentication yes` para que se vea así:
+```PasswordAuthentication no
+```
+## Recargar el servicio
+
+Para aplicar los cambios se debe ejecutar el siguiente comando:
+
+````systemctl restart sshd.service
+```
+
 # Múltiples discos
+
+## Reconocer el disco a manipular
+
+Para saber que discos están conectados a nuestra máquina podemos utilizar el siguente comando:
+
+```lsblk
+```
+
+## Formatear el disco
+
+En nuestro caso el disco a manipular es `/dev/sdb`, para darle formaso, nosotros elegimos `ext4`, usamos el siguiente comando:
+```mkfs.ext4 /dev/sdb
+```
+
+## Montar el disco
+
+Para montar manualmente el dico se ejecuta este comando:
+```mount /dev/sdb /srv/
+```
+Aquí montamos la unidad /dev/sdb en el directorio /srv
+
+## Configurar auto montado
+
+Para que la unidad se monte automaticamente se debe modificar el archivo `fstab`.
+Primero necesitamos conocer la UUID de nuestra unidad, esto lo conseguimos mediante el siguiente comando:
+
+```blkid -o list
+```
+Tras esto modificamos el archivo `fstab`
+
+```vim /etc/fstab
+```
+
+Y añadimos al final la línea:
+
+```UUID=8231d0eb-6f56-40de-b38f-517987141182 /srv/         ext4    defaults        0 0
+```
+
+Donde `8231d0eb-6f56-40de-b38f-517987141182` es la UUID obtenida anteriormente.
+
 # Instalación de nginx
 
 ## Repositorio
