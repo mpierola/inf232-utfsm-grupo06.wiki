@@ -1,23 +1,29 @@
 Welcome to the inf232-utfsm-grupo06 wiki!
 # Hora y ntp
 ## Instalar ntpd
-`yum install ntp`
+```
+yum install ntp
+```
 
 ## Iniciar y habilitar ntpd
 
-```sudo systemctl start ntpd
+```
+sudo systemctl start ntpd
 sudo systemctl enable ntpd
 ```
 
 ## Añadir ntp a las reglas del firewall
 
-```firewall-cmd --permanent --add-service=ntp
+```
+firewall-cmd --permanent --add-service=ntp
 firewall-cmd --reload
 ```
 
 ## Agregar las zona horaria
 
-`vim /etc/ntp.conf`
+```
+vim /etc/ntp.conf
+```
 
 ### Añadir al archivo lo siguiente:
 
@@ -42,20 +48,206 @@ server 2.south-america.pool.ntp.org iburst
 
 ## Reiniciar ntpd
 
-`systemctl restart ntpd`
+```
+systemctl restart ntpd
+```
 
 # Configuración de direcciones IP
-En el directorio `/etc/yum.repos.d/` se comentó la línea de `mirrorlist` y se cambió la `baseurl` de `CentOS-Base.repo` por  por `http://ftp.inf.utfsm.cl/epel/7Server/x86_64/`, quedando:
-`baseurl=http://ftp.inf.utfsm.cl/centos/$releasever/os/$basearch/ `
-Mientras que para el archivo `epel.repo` se comentó la línea de `mirrorlist` y se cambió la `baseurl` por `http://ftp.inf.utfsm.cl/epel/7Server/$basearch`, quedando:
- `baseurl=http://ftp.inf.utfsm.cl/epel/7Server/$basearch `
-Finalmente para actualizar los repos hay que ejecutar el comando:
-`yum clean all`
 
-# Configuración de repositorios
+En el directorio `/etc/sysconfig/network-scripts` crear el archivo `ifcfg-eth1`
+
+```
+touch /etc/sysconfig/network-scripts/ifcfg-eth1
+```
+
+## eth0
+Luego modificar el archivo `ifcfg-eth0` de tal manera que se vea así:
+
+```
+DEVICE="eth0"
+ONBOOT=yes
+BOOTPROTO=none
+IPADDR=${IP_PRIVADA}
+NETMASK=255.255.255.0
+ONBOOT=yes
+IPV6INIT=no
+```
+
+Para nuestro caso la `IP_PRIVADA` corresponde a `10.10.15.246`. Este archivo de configuración no tiene `GATEWAY` porque se encuentra en la red privada y no es necesario.
+
+## eth1
+Al igual que para `ifcfg-eth0`, modificamos el archivo `ifcfg-eth1` de manera que se vea:
+```
+DEVICE="eth1"
+ONBOOT=yes
+BOOTPROTO=none
+IPADDR=${IP_PUBLICA}
+NETMASK=255.255.255.248
+GATEWAY=204.87.169.65
+DNS1=200.1.19.129
+DNS2=204.87.169.22
+IPV6INIT=no
+```
+
+Para nuestro caso, la `IP_PUBLICA` es `204.87.169.124`, y ahora si ponemos el `GATEWAY` ya que es nuestra red publica.
+
+# Configuración de repositorios 
+
+En el directorio `/etc/yum.repos.d/` se comentó la línea de `mirrorlist` y se modificó la `baseurl` de `CentOS-Base.repo` por  por `http://ftp.inf.utfsm.cl/epel/7Server/x86_64/`, quedando:
+
+```
+baseurl=http://ftp.inf.utfsm.cl/centos/$releasever/os/$basearch/ 
+```
+
+Mientras que para el archivo `epel.repo` se comentó la línea de `mirrorlist` y se modificó la `baseurl` por `http://ftp.inf.utfsm.cl/epel/7Server/$basearch`, quedando:
+
+```
+baseurl=http://ftp.inf.utfsm.cl/epel/7Server/$basearch
+```
+
+Finalmente para actualizar los repos hay que ejecutar el comando:
+
+```
+yum clean all
+```
+
 # Configuración de OpenSSH server
 # Múltiples discos
 # Instalación de nginx
+
+## Repositorio
+
+Primero que anda necesitamos agregar un nuevo .repo para que luego podamos instalar y actualizar nginx. En el directorio `/etc/yum.repos.d/` creamos el archivo `nginx.repo` y lo modificamos para que se vea de esta forma:
+
+```
+[nginx]
+name=nginx repo
+baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+gpgcheck=0
+enabled=1
+```
+
+## Instalación
+
+Para instalar nginx ejecutamos el comando:
+
+```
+yum install nginx
+```
+
+## Iniciar y habilitar
+
+Para iniciar y habilitar nginx ejecutamos:
+
+```
+systemctl start nginx
+systemctl enable nginx
+```
+
 # Seguridad(Incompleto)
+
+## Instalación
+
+Instalamos Firewalld:
+
+```
+yum install firewalld
+```
+
+## Iniciar y habilitar Firewalld
+
+Ejecutamos los comandos:
+
+```
+systemctl start firewalld
+systemctl enable firewalld
+```
+
 # Configuración de un serverblock
+
+## Crear directorio y cambiar permisos
+
+Creamos el directorio en donde iran nuestros archivos:
+
+```
+mkdir -p /srv/www/test
+```
+
+Modificamos los permisos:
+
+```
+chown -R nginx:nginx /srv/www/test
+chmod -R 750 /srv/www/test
+```
+
+En nuestro caso creamos un archivo html para que sirva como index:
+
+```
+touch /srv/www/test/index.html
+```
+
+## Configuración 
+
+Creamos un archivo de configuración en `/etc/nginx/conf.d/` con el nombre `test.conf`:
+
+```
+mkdir /etc/nginx/conf.d/test.conf
+```
+
+y lo modificamos para que se vea así:
+
+```
+server {                                                                                                                    
+   listen       80;                                                                                                        
+   server_name  grupo06.mosorio.me;                                                                                                                                                                                                                                                                                                                                                                                                           
+   location / {                                                                                                                                                                                                   
+      root /srv/www/test;                                                                                                     
+      index  index.html;                                                                                                  
+   }                                                                                                                                                                                                                                                                                                                                                                       
+   error_page   500 502 503 504  /50x.html;                                                                                
+   location = /50x.html {                                                                                                      
+      root   /usr/share/nginx/html;                                                                                       
+   }                                                                                                                                                                                                                                           }  
+```
+
+## /etc/hosts
+
+Para asociar la url con nuestra ip modificamos `/etc/hosts` y agregamos la línea:
+
+```
+10.10.15.246 grupo06.mosorio.me grupo06
+```
+
 # Seguridad Mandatory Access Control
+
+## Enforcing
+
+Para activar la seguridad de SELinux, utilizamos el comando:
+
+```
+setenforce 1
+```
+
+Lo que deja a SELinux en `Enforcing`
+
+## Problemas
+
+Al activar SELinux tuvimos problemas con nginx, para solucionarlo primero instalamos herramientas que nos ayudaron a hacer debug:
+
+```
+yum install setroubleshoot setools
+```
+
+Luego, utilizamos `sealert` para que nos muestre los problemas de permisos:
+
+```
+sealert -a /var/log/audit/audit.log
+```
+
+Finalmente creamos y habilitamos las politicas para que nginx funcione:
+
+```
+ausearch -c 'nginx' --raw | audit2allow -M my-nginx                                                                
+semodule -i my-nginx.pp  
+```
+
