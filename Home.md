@@ -320,3 +320,22 @@ semodule -i my-nginx.pp
 
 # Instalación de PHP-FPM
 unix socket es como un socket local, es basicametne un archivo con permisos, es bastante rapido porque no pasa por la capa TCP. En cambio, el socket TCP son los que siempre hemos usado, para comunicacion hacia el exterior, o hacia otra maquina, es necesario.
+
+### pm.max_children 
+El número de procesos a ser creados cuando "pm='static'", o el número máximo de procesos cuando "pm='dynamic'" o "pm='ondemand'". El valor es el limite de request simultaneas.
+pm.max_children = RAM dedicada al servidor web / memoria ocupada por un proceso
+
+### pm.start_servers
+El número de procesos creados en un inicio. Solo se usa cuando "pm='dynamic'"
+Default Value: min_spare_servers + (max_spare_servers - min_spare_servers) / 2
+
+
+### pm.min_spare_servers 
+The desired minimum number of idle server processes.
+
+
+### pm.max_spare_servers
+The desired max number of idle server processes.
+
+### pm.max_requests.
+he number of requests each child process should execute before respawning. (para resolver memory leaks)
