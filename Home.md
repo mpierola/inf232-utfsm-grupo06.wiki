@@ -318,3 +318,5 @@ ausearch -c 'nginx' --raw | audit2allow -M my-nginx
 semodule -i my-nginx.pp  
 ```
 
+# Instalación de PHP-FPM
+unix socket es como un socket local, es basicametne un archivo con permisos, es bastante rapido porque no pasa por la capa TCP. En cambio, el socket TCP son los que siempre hemos usado, para comunicacion hacia el exterior, o hacia otra maquina, es necesario.
