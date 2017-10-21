@@ -321,6 +321,10 @@ semodule -i my-nginx.pp
 # Instalación de PHP-FPM
 unix socket es como un socket local, es basicametne un archivo con permisos, es bastante rapido porque no pasa por la capa TCP. En cambio, el socket TCP son los que siempre hemos usado, para comunicacion hacia el exterior, o hacia otra maquina, es necesario.
 
+### User y Group
+Son los permisos de User y Group de los procesos.
+listen.user y listen.group son los permisos de User y Group del socket unix.
+
 ### pm.max_children 
 El número de procesos a ser creados cuando "pm='static'", o el número máximo de procesos cuando "pm='dynamic'" o "pm='ondemand'". El valor es el limite de request simultaneas.
 pm.max_children = RAM dedicada al servidor web / memoria ocupada por un proceso
