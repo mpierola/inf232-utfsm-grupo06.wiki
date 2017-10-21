@@ -339,3 +339,6 @@ The desired max number of idle server processes.
 
 ### pm.max_requests.
 he number of requests each child process should execute before respawning. (para resolver memory leaks)
+
+### slow_log
+Utilizado para identificar scripts que demoran más que un tiempo definido previamente. Se puede utilizar para identificar que ralentiza la página web.
