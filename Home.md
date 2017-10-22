@@ -363,6 +363,7 @@ Con el repositorio ya instalado se procede a instalar php-fpm.
 yum install php56u-fpm
 ```
 
+### Unix socket y TCP socket
 `Unix socket` es como un socket local, es básicamente un archivo con permisos, es bastante rápido porque no pasa por la capa TCP. En cambio, el `TCP socket` son los que comúnmente se usan para comunicación hacia el exterior, o hacia otra maquina. El TCP socket es necesario para tener una conexión hacia otras redes.
 
 ### User y Group
