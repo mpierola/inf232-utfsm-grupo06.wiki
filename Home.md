@@ -419,6 +419,13 @@ systemctl enable mysql
 # Instalación Opencart
 
 # Automatización
+Para realizar la automatización de ciertas tareas se pueden usar diversas plataformas de software, en este caso se utiliza Ansible.
+
+## Instalación de Ansible
+
+```
+yum install ansible
+```
 
 # Nueva Máquina
 
