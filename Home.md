@@ -392,7 +392,79 @@ El número de `request` que cada proceso hijo ejecutará antes de respawnear. Es
 ### slow_log
 Utilizado para identificar scripts que demoran más que un tiempo definido previamente. Se puede utilizar para identificar qué ralentiza la página web.
 
-# Configuración de un server block de nginx
+# Configuración de un server block de nginx}
+
+Creamos una nueva configuración para el serverblock en `/etc/nginx/conf.d/opencart.conf`, quedando:
+
+```
+server {
+    listen 80 ;
+    listen [::]:80;
+    server_name grupo06.mosorio.me;
+
+    # Redirect all HTTP requests to HTTPS with a 301 Moved Permanently response.
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name grupo06.mosorio.me;
+
+    # certs sent to the client in SERVER HELLO are concatenated in ssl_certificate
+    ssl_certificate /srv/cert/fullchain.pem;
+    ssl_certificate_key /srv/cert/privkey.pem;
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:50m;
+    ssl_session_tickets off;
+
+
+    # modern configuration. tweak to your needs.
+    ssl_protocols TLSv1.2;
+    ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
+    ssl_prefer_server_ciphers on;
+
+    # HSTS (ngx_http_headers_module is required) (15768000 seconds = 6 months)
+    add_header Strict-Transport-Security max-age=15768000;
+
+    # OCSP Stapling ---
+    # fetch OCSP records from URL in ssl_certificate and cache them
+    ssl_stapling on;
+    ssl_stapling_verify on;
+
+    ## verify chain of trust of OCSP response using Root CA and Intermediate certs
+    ssl_trusted_certificate /srv/cert/chain.pem;
+
+    #resolver <IP DNS resolver>;
+
+    access_log  /var/log/nginx/host.access.log  main;
+
+    root /srv/www/opencart;
+    index index.php index.html;
+    location / {
+        #root   /usr/share/nginx/html;
+        #root /srv/www/opencart;
+        #index  index.php;
+        try_files $uri $uri/    =404;
+    }
+
+    error_page 404 /404.html;
+    error_page   500 502 503 504  /50x.html;
+    location = /50x.html {
+        root   /usr/share/nginx/html;
+    }
+
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+   }
+
+}
+```
+Esto además permite solo conexiones mediante HTTPS, ya que todas las conexiones de HTTP son redirigidas a HTTPS.
 
 # Instalación de Percona Server
 
@@ -483,6 +555,18 @@ Donde servers es el nombre del grupo, el cual se puede poner a elección, host1,
 Se asume que el servidor tiene acceso a las máquinas mediante ssh y sin necesidad de contraseña.
 
 # Nueva Máquina
+
+Para permitir la conexión por el puerto 3306, se configuró el firewall en la máquina antigua:
+
+```
+firewall-cmd --zone=work --permanent --add-port=3306/tcp
+firewall-cmd --reload
+```
+Y en la nueva máquina:
+```
+firewall-cmd --zone=public --permanent --add-port=3306/tcp
+firewall-cmd --reload
+```
 
 # Reparando la configuración anterior
 
