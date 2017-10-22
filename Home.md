@@ -464,6 +464,23 @@ Para realizar la automatización de ciertas tareas se pueden usar diversas plata
 ```
 yum install ansible
 ```
+## Configuración de hosts de ansible
+Es necesario configurar los hosts sobre los cuales actuará ansible, para esto se debe realizar lo siguiente con permisos de superusuario:
+
+```
+vim /etc/ansible/hosts
+```
+
+Debe quedar algo así:
+```
+[servers]
+host1 ansible_ssh_host=192.0.2.1
+host2 ansible_ssh_host=192.0.2.2
+host3 ansible_ssh_host=192.0.2.3
+```
+
+Donde servers es el nombre del grupo, el cual se puede poner a elección, host1, host2 y host3 son los alias utilizados para los servidores y las ip 192.0.2.1, 192.0.2.2 y 192.0.2.3 son las ip correspondientes a cada servidor.
+Se asume que el servidor tiene acceso a las máquinas mediante ssh y sin necesidad de contraseña.
 
 # Nueva Máquina
 
