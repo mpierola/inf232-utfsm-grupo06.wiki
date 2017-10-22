@@ -416,6 +416,43 @@ systemctl start mysql
 systemctl enable mysql
 ```
 
+## Creación de la base de datos
+Lo primero es conocer la contraseña del usuario root de mysql.
+```
+head /var/log/mysqld.log
+```
+
+Luego se entra a la shell de mysql.
+```
+mysql -u root -p
+```
+
+Para continuar se debe cambiar la clave del usuario root.
+```
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';
+```
+
+Luego se crea la base de datos.
+```
+CREATE DATABASE database_name;
+```
+
+## Creación del usuario para la base de datos.
+Como root se crea el usuario.
+```
+CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';
+```
+
+Se le dan los permisos sobre la base de datos.
+```
+GRANT ALL PRIVILEGES ON database_name . * TO 'newuser'@'localhost';
+```
+
+Y se recargan los privilegios de las bases de datos.
+```
+FLUSH PRIVILEGES;
+```
+
 # Instalación Opencart
 
 # Automatización
