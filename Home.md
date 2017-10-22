@@ -346,3 +346,12 @@ he number of requests each child process should execute before respawning. (para
 
 ### slow_log
 Utilizado para identificar scripts que demoran más que un tiempo definido previamente. Se puede utilizar para identificar que ralentiza la página web.
+
+
+### uso diffie-hellman
+
+### ssl_stapling
+
+### ssl_protocols
+
+### beneficios http2
