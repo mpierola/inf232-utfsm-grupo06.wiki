@@ -340,42 +340,43 @@ semodule -i my-nginx.pp
 ```
 
 # Instalación de PHP-FPM
-unix socket es como un socket local, es basicametne un archivo con permisos, es bastante rapido porque no pasa por la capa TCP. En cambio, el socket TCP son los que siempre hemos usado, para comunicacion hacia el exterior, o hacia otra maquina, es necesario.
+`Unix socket`` es como un socket local, es básicamente un archivo con permisos, es bastante rápido porque no pasa por la capa TCP. En cambio, el `TCP socket` son los que comúnmente se usan para comunicación hacia el exterior, o hacia otra maquina. El TCP socket es necesario para tener una conexión hacia otras redes.
 
 ### User y Group
-Son los permisos de User y Group de los procesos.
-listen.user y listen.group son los permisos de User y Group del socket unix.
+`user` y `group` son los permisos de User y Group que tendrán los procesos hijos. `listen.user` y `listen.group` son los permisos de User y Group del unix socket.
 
 ### pm.max_children 
-El número de procesos a ser creados cuando "pm='static'", o el número máximo de procesos cuando "pm='dynamic'" o "pm='ondemand'". El valor es el limite de request simultaneas.
-pm.max_children = RAM dedicada al servidor web / memoria ocupada por un proceso
+Es el número de procesos a ser creados al iniciar en el caso de que "pm='static'", o es el número máximo de procesos a ser creados en el caso de que "pm='dynamic'" o "pm='ondemand'". Entonces, dicho valor es el limite de request simultaneas.
+Una forma de calcular este valor es: 
+```
+pm.max_children = <RAM dedicada al servidor web> / <memoria ocupada por un proceso>
+```
 
 ### pm.start_servers
-El número de procesos creados en un inicio. Solo se usa cuando "pm='dynamic'"
+Es el número de procesos creados en un inicio. Solo se usa cuando "pm='dynamic'", su valor por defecto es:
 Default Value: min_spare_servers + (max_spare_servers - min_spare_servers) / 2
 
-
 ### pm.min_spare_servers 
-The desired minimum number of idle server processes.
-
+Es el número mínimo de procesos libres que se desean tener.
 
 ### pm.max_spare_servers
-The desired max number of idle server processes.
+Es el número máximo de procesos libres que se desean tener.
 
 ### pm.max_requests.
-he number of requests each child process should execute before respawning. (para resolver memory leaks)
+El número de `request` que cada proceso hijo ejecutará antes de respawnear. Este respawn ayuda a prevenir y resolver `memory leaks`.
 
 ### slow_log
-Utilizado para identificar scripts que demoran más que un tiempo definido previamente. Se puede utilizar para identificar que ralentiza la página web.
+Utilizado para identificar scripts que demoran más que un tiempo definido previamente. Se puede utilizar para identificar qué ralentiza la página web.
 
+# Configuración de un server block de nginx
 
-### uso diffie-hellman
+# Instalación de Percona Server
 
-### ssl_stapling
+# Instalación Opencart
 
-### ssl_protocols
+# Automatización
 
-### beneficios http2
+# Nueva Máquina
 
 # Reparando la configuración
 
@@ -389,3 +390,13 @@ Utilizado para identificar scripts que demoran más que un tiempo definido previ
 Enables or disables emitting nginx version in error messages and in the “Server” response header field.
 ### listen
 tells nginx the hostname/IP and the TCP port where it should listen for HTTP connections.
+
+# TLS
+
+### uso diffie-hellman
+
+### ssl_stapling
+
+### ssl_protocols
+
+### beneficios http2
