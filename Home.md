@@ -398,23 +398,23 @@ Utilizado para identificar scripts que demoran más que un tiempo definido previ
 ## Instalación del repositorio de Percona
 Lo primero que se debe hacer es instalar el repositorio de Percona.
 
-´´´
+```
 yum install http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm
-´´´
+```
 
 ## Instalación de Percona
 Con el repositorio ya instalado, se procede a instalar Percona.
-´´´
+```
 yum install Percona-Server-server-57
-´´´
+```
 
 ## Inicio de Percona Server
 Cuando haya terminado la instalación se debe iniciar el servicio y habilitarlo para que se inicie automáticamente tras reinicios.
 
-´´´
+```
 systemctl start mysql
 systemctl enable mysql
-´´´
+```
 
 # Instalación Opencart
 
