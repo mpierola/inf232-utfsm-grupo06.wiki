@@ -527,6 +527,22 @@ FLUSH PRIVILEGES;
 ```
 
 # Instalación Opencart
+Seguimos las instrucciones de instalación:
+
+### Step 1
+Bajamos todos los archivos de "Upload" desde el Git hacia nuestro Document Root: `/srv/www/opencart`.
+
+### Step 2
+Renombramos el archivo `config-dist.php` a `config.php` y `admin/config-dist.php` a `admin/config.php`.
+
+### Step 3
+Modificamos los archivos y directorios para que tengan los permisos de escritura correctos.
+
+### Step 4
+Accedemos desde el navegador a nuestra página y seguimos las instrucciones que aparecen.
+
+### Step 5
+Al finalizar los pasos de instalación/configuración que aparecen en la página web eliminamos el directorio `install/`
 
 # Automatización
 Para realizar la automatización de ciertas tareas se pueden usar diversas plataformas de software, en este caso se utiliza Ansible.
