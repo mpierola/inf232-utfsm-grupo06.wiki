@@ -532,6 +532,17 @@ Seguimos las instrucciones de instalación:
 ### Step 1
 Bajamos todos los archivos de "Upload" desde el Git hacia nuestro Document Root: `/srv/www/opencart`.
 
+```
+cd /srv/www/opencart
+git init
+git remote add -f origin https://github.com/opencart/opencart
+git config core.sparseCheckout true
+echo "upload/" >> .git/info/sparse-checkout
+git pull origin master
+mv upload/* .
+rm -rf upload/
+```
+
 ### Step 2
 Renombramos el archivo `config-dist.php` a `config.php` y `admin/config-dist.php` a `admin/config.php`.
 
