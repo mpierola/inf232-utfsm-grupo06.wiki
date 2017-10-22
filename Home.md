@@ -1,4 +1,5 @@
-Welcome to the inf232-utfsm-grupo06 wiki!
+Bienvenido/a a la wiki más pulenta del curso INF-323: grupo06's wiki!
+
 # Hora y ntp
 ## Instalar ntpd
 ```
@@ -335,11 +336,14 @@ sealert -a /var/log/audit/audit.log
 Finalmente creamos y habilitamos las politicas para que nginx funcione:
 
 ```
-ausearch -c 'nginx' --raw | audit2allow -M my-nginx                                                                
+ausearch -c 'nginx' --raw | audit2allow -M my-nginx
 semodule -i my-nginx.pp  
 ```
 
 # Instalación de PHP-FPM
+
+
+
 `Unix socket` es como un socket local, es básicamente un archivo con permisos, es bastante rápido porque no pasa por la capa TCP. En cambio, el `TCP socket` son los que comúnmente se usan para comunicación hacia el exterior, o hacia otra maquina. El TCP socket es necesario para tener una conexión hacia otras redes.
 
 ### User y Group
@@ -378,18 +382,53 @@ Utilizado para identificar scripts que demoran más que un tiempo definido previ
 
 # Nueva Máquina
 
-# Reparando la configuración
+# Reparando la configuración anterior
 
 ### worker_processes
- grep processor /proc/cpuinfo | wc -l
-1
+El número de procesos a crear y que se ligan a la IP y el puerto. Es común utilizar un proceso por cada core del sistema. Un comando que se puede utilizar para calcular dicho numero es:
+```
+grep processor /proc/cpuinfo | wc -l
+```
+
 ### worker_conections
- ulimit -n
-1024
+Este número le dice a nuestros procesos cuantas conexiones pueden ser servidas simultáneamente por nginx. Podemos saber este límite utilizando el siguiente comando:
+
+```
+ulimit -n
+```
+
 ### server_tokens
-Enables or disables emitting nginx version in error messages and in the “Server” response header field.
+Activa o desactiva el entregar la versión de nginx en mensajes de errores y en el header de las respuestas. Su valor por defecto es:
+```
+server_tokens on
+```
+
 ### listen
-tells nginx the hostname/IP and the TCP port where it should listen for HTTP connections.
+Le dice a nginx el hostname/IP y el puerto TCP que debería utilizarse para las conexiones. 
+Ejemplo de aceptar conexiones HTTP de cualquier IP:
+```
+listen 80;
+```
+
+### logs
+Se utilizó un `error_log` general para las conexiones de nginx, y se utilizó un `access_log` para las conexiones HTTPS del servidor.
+```
+...
+
+error_log /var/log/nginx/error.log warn;
+
+...
+
+server {
+...
+
+access_log /var/log/nginx/host.access.log main;
+
+...
+}
+
+...
+```
 
 # TLS
 
