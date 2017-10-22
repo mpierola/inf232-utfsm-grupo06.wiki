@@ -342,7 +342,26 @@ semodule -i my-nginx.pp
 
 # Instalación de PHP-FPM
 
+## Descarga del repositorio IUS
+Lo primero que se debe hacer para instalar php-fpm es descagar el repositorio IUS.
 
+```
+wget https://centos7.iuscommunity.org/ius-release.rpm
+```
+
+## Instalación del repositorio IUS
+Una vez descargado el repositorio es necesario instalarlo, lo cual se logra de la siguiente manera:
+
+```
+rpm -Uvh --nosignature ius-release.rpm
+```
+
+## Instalación de php-fpm
+Con el repositorio ya instalado se procede a instalar php-fpm
+
+```
+yum install php56u-fpm
+```
 
 `Unix socket` es como un socket local, es básicamente un archivo con permisos, es bastante rápido porque no pasa por la capa TCP. En cambio, el `TCP socket` son los que comúnmente se usan para comunicación hacia el exterior, o hacia otra maquina. El TCP socket es necesario para tener una conexión hacia otras redes.
 
