@@ -489,4 +489,5 @@ Son los protocolos de SSL y TLS que se permiten. Esto permite limitar y utilizar
 
 ### beneficios http2
 La multiplexación permite aumentar la velocidad de múltiples request al realizar todas esas request en una sola conexión, en lugar de realizar una request por conexión. Esto soluciona el problema de congestión causado por "Head-of-line blocking".
+
 Permite cargar los archivos como CSS, JS, etc. necesarios antes de que el cliente los pida, aumentando la velocidad de las respuestas. Esto debido a que algunos archivos al ser procesados pedían otros archivos, y estos posteriormente podían pedir muchos más, ralentizando la obtención y el procesamiento de la página. Con `http2` se envían todos los archivos necesarios desde el inicio.
