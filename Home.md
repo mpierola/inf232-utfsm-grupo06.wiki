@@ -392,7 +392,7 @@ El número de `request` que cada proceso hijo ejecutará antes de respawnear. Es
 ### slow_log
 Utilizado para identificar scripts que demoran más que un tiempo definido previamente. Se puede utilizar para identificar qué ralentiza la página web.
 
-# Configuración de un server block de nginx}
+# Configuración de un server block de nginx
 
 Creamos una nueva configuración para el serverblock en `/etc/nginx/conf.d/opencart.conf`, quedando:
 
@@ -569,6 +569,13 @@ host3 ansible_ssh_host=192.0.2.3
 
 Donde servers es el nombre del grupo, el cual se puede poner a elección, host1, host2 y host3 son los alias utilizados para los servidores y las ip 192.0.2.1, 192.0.2.2 y 192.0.2.3 son las ip correspondientes a cada servidor.
 Se asume que el servidor tiene acceso a las máquinas mediante ssh y sin necesidad de contraseña.
+
+Para nuestro caso, `/etc/ansible/hosts` quedó de la siguiente manera:
+```
+[servers]
+slave ansible_ssh_host=10.10.15.199
+master ansible_ssh_host=10.10.15.246
+```
 
 # Nueva Máquina
 En la nueva máquina se realizaron los procedimientos antes descritos y se realizaron de forma automática mediante Ansible los siguientes procedimientos:
