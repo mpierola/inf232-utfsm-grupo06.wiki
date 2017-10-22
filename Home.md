@@ -517,6 +517,11 @@ access_log /var/log/nginx/host.access.log main;
 # TLS
 
 ### uso diffie-hellman
+El algoritmo de Diffie-Hellman permite establecer comunicación segura con clave simetrica para dos o más entidades anonimas que no han tenido contacto previo y que utilizan un canal inseguro. Su seguridad radica en la extrema dificultad teorica de calcular logaritmos discretos.
+
+Su funcionamiento se basa en el uso de dos números públicos y un número secreto por cada entidad en la comunicación.
+
+En conexiones de TLS/SSL se utiliza "ephemeral Diffie-Hellman" (DHE).
 
 ### ssl_stapling
 `ssl_stapling` se refiere al uso de OCSP stapling, el cual permite al servidor enviar querys de OCSP para validar certificados SSL y guardar la respuesta en cache. Esto permite al servidor revisar la validez de sus certificados y eliminar la necesidad del cliente de contactar una autoridad certificadora.
