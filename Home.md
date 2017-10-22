@@ -340,7 +340,7 @@ semodule -i my-nginx.pp
 ```
 
 # Instalación de PHP-FPM
-`Unix socket`` es como un socket local, es básicamente un archivo con permisos, es bastante rápido porque no pasa por la capa TCP. En cambio, el `TCP socket` son los que comúnmente se usan para comunicación hacia el exterior, o hacia otra maquina. El TCP socket es necesario para tener una conexión hacia otras redes.
+`Unix socket` es como un socket local, es básicamente un archivo con permisos, es bastante rápido porque no pasa por la capa TCP. En cambio, el `TCP socket` son los que comúnmente se usan para comunicación hacia el exterior, o hacia otra maquina. El TCP socket es necesario para tener una conexión hacia otras redes.
 
 ### User y Group
 `user` y `group` son los permisos de User y Group que tendrán los procesos hijos. `listen.user` y `listen.group` son los permisos de User y Group del unix socket.
