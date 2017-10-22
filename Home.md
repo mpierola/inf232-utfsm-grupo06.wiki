@@ -211,7 +211,7 @@ systemctl start nginx
 systemctl enable nginx
 ```
 
-# Seguridad(Incompleto)
+# Seguridad
 
 ## Instalación
 
@@ -228,6 +228,27 @@ Ejecutamos los comandos:
 ```
 systemctl start firewalld
 systemctl enable firewalld
+```
+
+## Agregar los servicios http y https a los puertos
+
+```
+firewall-cmd --zone=public --permanent --add-service=http
+firewall-cmd --zone=public --permanent --add-service=https
+```
+
+## Zona privada
+
+Utilizaremos la zona `work` como zona privada, asi que le asignaremos la interfaz eth0:
+
+```
+firewall-cmd --zone=work --add-interface=eth0
+```
+
+Recargamos el demonio:
+
+```
+firewall-cmd --reload
 ```
 
 # Configuración de un serverblock
