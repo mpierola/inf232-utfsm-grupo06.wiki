@@ -355,3 +355,16 @@ Utilizado para identificar scripts que demoran más que un tiempo definido previ
 ### ssl_protocols
 
 ### beneficios http2
+
+# Reparando la configuración
+
+### worker_processes
+ grep processor /proc/cpuinfo | wc -l
+1
+### worker_conections
+ ulimit -n
+1024
+### server_tokens
+Enables or disables emitting nginx version in error messages and in the “Server” response header field.
+### listen
+tells nginx the hostname/IP and the TCP port where it should listen for HTTP connections.
