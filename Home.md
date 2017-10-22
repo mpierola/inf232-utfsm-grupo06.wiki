@@ -555,6 +555,11 @@ Donde servers es el nombre del grupo, el cual se puede poner a elección, host1,
 Se asume que el servidor tiene acceso a las máquinas mediante ssh y sin necesidad de contraseña.
 
 # Nueva Máquina
+En la nueva máquina se realizaron los procedimientos antes descritos y se realizaron de forma automática mediante Ansible los siguientes procedimientos:
+- Instalación de NGINX
+- Instalación de PHP-FPM
+- Configuración del serverblock
+- Configuración TLS
 
 Para permitir la conexión por el puerto 3306, se configuró el firewall en la máquina antigua:
 
