@@ -482,7 +482,11 @@ access_log /var/log/nginx/host.access.log main;
 ### uso diffie-hellman
 
 ### ssl_stapling
+`ssl_stapling` se refiere al uso de OCSP stapling, el cual permite al servidor enviar querys de OCSP para validar certificados SSL y guardar la respuesta en cache. Esto permite al servidor revisar la validez de sus certificados y eliminar la necesidad del cliente de contactar una autoridad certificadora.
 
 ### ssl_protocols
+Son los protocolos de SSL y TLS que se permiten. Esto permite limitar y utilizar sólo los protocolos más seguros.
 
 ### beneficios http2
+La multiplexación permite aumentar la velocidad de múltiples request al realizar todas esas request en una sola conexión, en lugar de realizar una request por conexión. Esto soluciona el problema de congestión causado por "Head-of-line blocking".
+Permite cargar los archivos como CSS, JS, etc. necesarios antes de que el cliente los pida, aumentando la velocidad de las respuestas. Esto debido a que algunos archivos al ser procesados pedían otros archivos, y estos posteriormente podían pedir muchos más, ralentizando la obtención y el procesamiento de la página. Con `http2` se envían todos los archivos necesarios desde el inicio.
