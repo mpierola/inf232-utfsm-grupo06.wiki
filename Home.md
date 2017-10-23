@@ -529,6 +529,14 @@ FLUSH PRIVILEGES;
 # Instalación Opencart
 Seguimos las instrucciones de instalación:
 
+### Step 0
+Instalamos los modulos de php que se necesitarán más adelante.
+
+```
+yum install php56u-gd
+yum install php56u-mysqlnd.x86_64
+```
+
 ### Step 1
 Bajamos todos los archivos de "Upload" desde el Git hacia nuestro Document Root: `/srv/www/opencart`.
 
