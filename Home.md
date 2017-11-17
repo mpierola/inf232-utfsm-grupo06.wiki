@@ -742,3 +742,57 @@ slow-query-log-file            = /var/log/mysql-slow.log
 # Replicación 
 Se siguieron los pasos de la documentación oficial para realizar la replicación.
 
+### Step 0: Preparación previa
+Se abrió el puerto 3306 en las interfaces privadas de ambos servidores. Se habilitó los binlogs y se les seteo `server-id 1` al Master y `server-id 2` al Slave.
+
+### Step 1: Hacer backup en Master
+
+Se seteo el nombre del user y la password en el archivo de configuración `/etc/percona-server.conf.d/mysqld.cnf`.
+Primeramente, hacemos una copia de la data de la base de datos:
+```
+innobackupex --user="$db_user" --password="$user_password" /root/backup
+```
+Luego, preparamos el snapshot activando los logs:
+```
+innobackupex --user="$db_user" --password="$user_password" --apply-log /root/backup/$TIMESTAMP
+```
+
+### Step 2: Copiar el backup al Slave
+
+Traspasamos el backup del Master al Slave:
+```
+rsync -avpP -e ssh /root/backup/$TIMESTAMP 10.10.15.199:/root/mysql_master/
+```
+
+Luego, guardamos la base de datos actual en el Slave, y la reemplazamos con la proveniente del Master.
+```
+mv /var/lib/mysql /var/lib/mysql.backup
+mv /root/mysql_master /var/lib/mysql
+```
+
+Finalmente, cambiamos los permisos
+```
+chown -R mysql:mysql /var/lib/mysql
+```
+
+### Step 3: Configurar el Master
+En la base de datos entregamos los permisos correspondientes al Slave para conectarse
+```
+GRANT REPLICATION SLAVE ON *.* TO slave_user@10.10.15.199 IDENTIFIED BY "$slave_password";
+```
+
+### Step 4: Configuración del Slave
+Configuramos MySQL con lo indicado en el issue 19.
+
+### Step 5: Comenzamos la replicación
+Miramos el contenido de `xtrabackup_binlog_info` y ejecutamos en MySQL en el Slave:
+```
+CHANGE MASTER TO MASTER_HOST=10.10.15.246, MASTER_USER=slave_user, MASTER_PASSWORD="$slave_password", MASTER_LOG_FILE="$binlog_file", MASTER_LOG_POS="$binlog_pos";
+```
+
+Finalmente, iniciamos la replicación:
+```
+START SLAVE;
+```
+
+
