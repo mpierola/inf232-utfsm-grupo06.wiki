@@ -778,7 +778,7 @@ chown -R mysql:mysql /var/lib/mysql
 ### Step 3: Configurar el Master
 En la base de datos entregamos los permisos correspondientes al Slave para conectarse
 ```
-GRANT REPLICATION SLAVE ON *.* TO slave_user@10.10.15.199 IDENTIFIED BY "$slave_password";
+mysql> GRANT REPLICATION SLAVE ON *.* TO slave_user@10.10.15.199 IDENTIFIED BY "$slave_password";
 ```
 
 ### Step 4: Configuración del Slave
@@ -787,12 +787,12 @@ Configuramos MySQL con lo indicado en el issue 19.
 ### Step 5: Comenzamos la replicación
 Miramos el contenido de `xtrabackup_binlog_info` y ejecutamos en MySQL en el Slave:
 ```
-CHANGE MASTER TO MASTER_HOST=10.10.15.246, MASTER_USER=slave_user, MASTER_PASSWORD="$slave_password", MASTER_LOG_FILE="$binlog_file", MASTER_LOG_POS="$binlog_pos";
+mysql> CHANGE MASTER TO MASTER_HOST=10.10.15.246, MASTER_USER=slave_user, MASTER_PASSWORD="$slave_password", MASTER_LOG_FILE="$binlog_file", MASTER_LOG_POS="$binlog_pos";
 ```
 
 Finalmente, iniciamos la replicación:
 ```
-START SLAVE;
+mysql> START SLAVE;
 ```
 
 
