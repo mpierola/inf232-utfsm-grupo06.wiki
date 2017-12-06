@@ -860,9 +860,35 @@ server {
 * Primeramente se inició un proyecto de django, y se agregó al repositorio.
 * Luego, se utilizó como base el Dockerfile de [Dockerfile for Django](https://www.caktusgroup.com/blog/2017/03/14/production-ready-dockerfile-your-python-django-app/).
 * Se asoció la cuenta de GitHub con la de DockerHub para habilitar la construcción automática.
-* Para la construcción automática con Jenkins, se siguió el paso 4 de [Construir container con Jenkins](https://www.katacoda.com/courses/jenkins/build-docker-images)
+* Para la construcción automática con Jenkins se siguió el paso 4 de [Construir container con Jenkins](https://www.katacoda.com/courses/jenkins/build-docker-images)
+
+Los requisitos para el correcto funcionamiento de Django se encuentra en `requirements.txt` en el repositorio.
 
 # Levantar la aplicación de Django
+
+* Se realizar el proxypass de djando en `/etc/nginx/conf.d/django.conf`, con el código:
+```
+upstream django {
+    server 127.0.0.1:8000;
+}
+server {
+    listen 80;
+    server_name django.grupo06.mosorio.me;
+
+    location / {
+        proxy_pass http://django;
+        proxy_redirect  default;
+        proxy_http_version 1.1;
+
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_max_temp_file_size 0;
+    }
+}
+```
+* Se instala `docker-compose` y se utiliza el 
 
 
 
