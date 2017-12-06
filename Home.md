@@ -819,15 +819,16 @@ docker run -d -u root --name jenkins -p 8080:8080 -p 50000:50000 -v /root/jenkin
 ```
 Y ya armado, utilizamos el dashboard para realizar el paso 2 y paso 3.
 
-Para el paso 3, primero se modificó el demonio de Docker. Se modificó el archivo: `/usr/lib/systemd/system/docker.service` cambiando la línea.
+Para el paso 3, primero se modificó el demonio de Docker. Se modificó el archivo: `/usr/lib/systemd/system/docker.service` cambiando la línea:
 ```
 ExecStart=/usr/bin/dockerd -H tcp://172.17.0.1:2376 -H unix:///var/run/docker.sock
 ```
-Además, se abrió el puerto `2376` para la comunicación Jenkins:
+Además, se abrió el puerto `2376` para la comunicación de Jenkins con la Docker-API:
 ```
 firewall-cmd --add-port=2376/tcp --permanent
 ```
 Por otro lado, hubieron problemas porque se necesitaba abrir el puerto cada vez que se creaba un nuevo agente (puerto aleatorio). Por lo tanto, se fijó el puerto: `32736` y se abrió en el firewall:
+```
 firewall-cmd --add-port=32736\tcp --permanent
 ```
 
