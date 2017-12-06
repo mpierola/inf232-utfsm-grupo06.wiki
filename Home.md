@@ -888,7 +888,14 @@ server {
     }
 }
 ```
-* Se instala `docker-compose` y se utiliza el 
+* Se instala `docker-compose` y se utiliza como base tanto el `docker-compose.yml` como el `docker-entrypoint.sh` de [Dockerfile for Django](https://www.caktusgroup.com/blog/2017/03/14/production-ready-dockerfile-your-python-django-app/) realizando las modificaciones pertinente. Los archivos utilizados se encuentran en el repositorio bajo el nombre de `docker-compose.yml` y `docker-entrypoint.yml`.
+
+* Finalmente, se levanta la aplicación de django con el comando:
+```
+docker-compose up --build -d
+```
+
+
 
 
 
