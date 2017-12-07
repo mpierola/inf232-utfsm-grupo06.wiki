@@ -132,3 +132,7 @@ DATABASES["default"]=dj_database_url.parse(DATABASE_URL)
 
 ...
 ``` 
+Y ya que la variable desde `docker-compose.yml` no era reconocida, se utilizó la de Dockerfile, modificando la línea:
+```
+RUN DATABASE_URL=postgres://app_user:changeme@db/app_db  /venv/bin/python manage.py collectstatic --noinput
+```
