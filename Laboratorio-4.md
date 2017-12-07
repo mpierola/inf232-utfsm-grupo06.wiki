@@ -63,7 +63,10 @@ server {
 * Primeramente se inició un proyecto de django, y se agregó al repositorio.
 * Luego, se utilizó como base el Dockerfile de [Dockerfile for Django](https://www.caktusgroup.com/blog/2017/03/14/production-ready-dockerfile-your-python-django-app/).
 * Se asoció la cuenta de GitHub con la de DockerHub para habilitar la construcción automática.
-* Para la construcción automática con Jenkins se siguió el paso 4 de [Construir container con Jenkins](https://www.katacoda.com/courses/jenkins/build-docker-images) y adicionalemente se siguió el tutorial [Run Jenkins Job On Git Push Event Automatically](http://bhargavamin.com/how-to-do/run-jenkins-job-git-push-event-automatically) comlementandolo con la documentación de jenkins [Building a software project](https://wiki.jenkins.io/display/JENKINS/Building+a+software+project) para poder crear un webhook en github de tal forma que este inicie la tarea de construcción en jenkins.
+* Para la construcción automática con Jenkins se siguió el paso 4 de [Construir container con Jenkins](https://www.katacoda.com/courses/jenkins/build-docker-images) y adicionalemente se siguió el tutorial [Run Jenkins Job On Git Push Event Automatically](http://bhargavamin.com/how-to-do/run-jenkins-job-git-push-event-automatically) comlementandolo con la documentación de jenkins [Building a software project](https://wiki.jenkins.io/display/JENKINS/Building+a+software+project) para poder crear un webhook en github de tal forma que este inicie la tarea de construcción en jenkins. La petición que envía el webhook es mediante la url:
+```
+http://jenkins.grupo06.mosorio.me/job/DjangoDocker/build
+```
 
 Los requisitos para el correcto funcionamiento de Django se encuentra en `requirements.txt` en el repositorio.
 
