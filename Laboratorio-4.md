@@ -97,3 +97,38 @@ server {
 ```
 docker-compose up --build -d
 ```
+
+### Consideraciones sobre Docker-compose - base de datos
+
+En el Dockerfile, se agregó la línea:
+```
+&& apk add --no-cache --virtual .build-deps postgresql-client
+```
+Al final del primer `RUN`
+
+### Consideraciones sobre integración Django - base de datos
+
+Para lograr que la base de datos se integre con Django, se hicieron ciertas modificaciones.
+* Primeramente se instaló `dj-database-url`:
+```
+pip install dj-database-url
+```
+* Se modificó el archivo `settings.py`, agregando:
+
+```
+import dj_database_url
+DATABASE_URL=os.environ.get('DATABASE_URL')
+
+...
+
+#DATABASES = {
+#    'default': {
+#	'ENGINE': 'django.db.backends.sqlite3',
+#        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+#    }
+#}
+DATABASES=dict()
+DATABASES["default"]=dj_database_url.parse(DATABASE_URL)
+
+...
+``` 
