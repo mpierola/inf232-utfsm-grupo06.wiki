@@ -153,7 +153,7 @@ upstream myapp1 {
 Se dejó el valor por default: `max_fails=1`. Siendo este valor la cantidad de intentos de conexión al servidor fallidos que sucederán en el tiempo `fail_timeout` antes de considerar al servidor no disponible
 * fail_timeout
 
-Se dejó el valor por default: `fail_timeout=10`. Es el valor en el cual los intentos de conexión fallidos de `max_fails` ocurren.
+Se dejó el valor por default: `fail_timeout=10s`. Es el valor en el cual los intentos de conexión fallidos de `max_fails` ocurren.
 * slow_start
 
 El parámetro `slow_start` setea el tiempo en el que el servidor repondrá su peso desde 0 hasta el valor de `weight` luego de que el servidor vuelve a estar disponible. Su valor por default es 0, lo que significa que está desactivado.
