@@ -43,18 +43,21 @@ Al momento de utilizar variables de entorno Docker no carga las variables de ent
 
 * docker-compose
 ```
-    build:                                                                                                                    
-      context: .                                                                                                              
-      dockerfile: ./Dockerfile                                                                                                
-      args:                                                                                                                     
-        - ACCESS_ID=<your_aws_access_key_id>                                                                                        
-        - ACCESS_KEY=<your_aws_secret_access_key> 
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        - ACCESS_ID=<your_aws_access_key_id>
+        - ACCESS_KEY=<your_aws_secret_access_key>
 ```
 
 * Dockerfile
 ```
 ...
-ARG ACCESS_ID                                                                                                           ENV AWS_ACCESS_KEY_ID=${ACCESS_ID}                                                                                      ARG ACCESS_KEY                                                                                                          ENV AWS_SECRET_ACCESS_KEY=${ACCESS_KEY}  
+ARG ACCESS_ID
+ENV AWS_ACCESS_KEY_ID=${ACCESS_ID}
+ARG ACCESS_KEY
+ENV AWS_SECRET_ACCESS_KEY=${ACCESS_KEY}
 ...
 ```
 
