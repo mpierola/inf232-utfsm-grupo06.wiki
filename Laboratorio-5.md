@@ -88,7 +88,7 @@ RUN DATABASE_URL=postgres://app_user:changeme@<ip_privada_primera_máquina>:<pue
 Finalmente, se configu´ró el proxypass con nginx:
 * `/etc/nginx/conf.d/django-conf`
 ```
-upstream django {                                                                                                                                                           
+upstream django {
     server 127.0.0.1:8000;
 }
 server {
