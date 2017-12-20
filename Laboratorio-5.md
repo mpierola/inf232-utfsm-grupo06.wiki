@@ -85,4 +85,26 @@ Por otro lado, se modifica la línea del Dockerfile:
 RUN DATABASE_URL=postgres://app_user:changeme@<ip_privada_primera_máquina>:<puerto_db>/app_db  /venv/bin/python manage.py collectstatic --noinput
 ```
 
+Finalmente, se configu´ró el proxypass con nginx:
+* `/etc/nginx/conf.d/django-conf`
+```
+upstream django {                                                                                                                                                           
+    server 127.0.0.1:8000;
+}
+server {
+    listen 80;
+    server_name django2.grupo06.mosorio.me;
+    location / {
+      proxy_pass http://django;
+      proxy_redirect  default;
+      proxy_http_version 1.1;
+      proxy_set_header   Host              $host;
+      proxy_set_header   X-Real-IP         $remote_addr;
+      proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+      proxy_set_header   X-Forwarded-Proto $scheme;
+      proxy_max_temp_file_size 0;
+    }
+} 
+```
+
 # Balanceo de carga
