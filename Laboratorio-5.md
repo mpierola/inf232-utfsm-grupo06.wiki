@@ -103,24 +103,46 @@ Esta configuración utiliza el método de balanceo Round-Robin.
 ## Métodos de balanceo de carga
 
 ### Round-Robin
-Las requests a la aplicación son distribuidas en un estilo Round-Robin. Este método es el default.
+Las requests a la aplicación son distribuidas en un estilo Round-Robin. Este método es el default. Este método toma en consideración los pesos designados.
 
 
 ### Least Connections
-Al recibir una request esta se asigna al servidor que tenga menos conexiones activas en el momento.
+Al recibir una request esta se asigna al servidor que tenga menos conexiones activas en el momento. Este método toma en consideración los pesos designados.
 
 Para utilizar este método se debe agregar la línea `least_conn` en la configuración. Ejemplo:
 ```
-    upstream myapp1 {
-        least_conn;
-        server srv1.example.com;
-        server srv2.example.com;
-        server srv3.example.com;
+upstream myapp1 {
+    least_conn;
+    server srv1.example.com;
+    server srv2.example.com;
+    server srv3.example.com;
     }
 ```
 
 ### Hash
+La request es enviada a un servidor determinado por una key definida por usuario que puede ser un texto, una variable, o una combinación. Por ejemplo: la IP y el puerto, o la URI. Las request serán igualmente distribuidas.
+
+Para utilizar este método se debe agregar la línea `hash` en la configuración, junto con el tipo de key a utilizar. Ejemplo:
+```
+upstream myapp {
+    hash $request_uri;
+
+    server myapp1.example.com;
+    server myapp2.example.com;
+}
+```
 
 ### IP-Hash
-Se utiliza una función de Hash basada en la IP de los clientes para determinar qué servidor utilizar.
+Se utiliza una función de Hash basada en la IP de los clientes para determinar qué servidor utilizar. 
+Para el método de round-robin y de least-connected cada request de un cliente puede ser distribuida a distintos servidores. En caso de ser necesario prevenir dicho comportamiento se puede utilizar el método IP-hash. En caso de que un servidor tenga que ser removido temporalmente, se puede usar el parámetro `down` para mantener el hash del cliente.
+
+Para utilizar este método se debe agregar la línea `ip_hash` en la configuración. Ejemplo:
+```
+upstream myapp1 {
+    ip_hash;
+    server srv1.example.com;
+    server srv2.example.com;
+    server srv3.example.com  down;
+}
+```
 
