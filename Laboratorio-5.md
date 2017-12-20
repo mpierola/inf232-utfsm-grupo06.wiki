@@ -69,21 +69,18 @@ version: '2'
 services:
   app:
     environment:
-      DATABASE_URL: "postgres://app_user:changeme@<ip_privada_primera_maquina>:<puerto_db>/app_db"
       DJANGO_MANAGEPY_MIGRATE: "on"
     build:
       context: .
       dockerfile: ./Dockerfile
       args:
+        - DATABASE_URL=postgres://app_user:changeme@<ip_privada_primera_maquina>:<puerto_db>/app_db
         - ACCESS_ID=<your_aws_access_key_id>
         - ACCESS_KEY=<your_aws_secret_access_key>
     ports:
       - "8000:8000"  
 ```
-Por otro lado, se modifica la línea del Dockerfile:
-```
-RUN DATABASE_URL=postgres://app_user:changeme@<ip_privada_primera_máquina>:<puerto_db>/app_db  /venv/bin/python manage.py collectstatic --noinput
-```
+
 
 Finalmente, se abrió el puerto `5432` (base de datos) en el firewall de la máquina principal
 ```
@@ -112,8 +109,18 @@ Las requests a la aplicación son distribuidas en un estilo Round-Robin. Este m�
 ### Least Connections
 Al recibir una request esta se asigna al servidor que tenga menos conexiones activas en el momento.
 
+Para utilizar este método se debe agregar la línea `least_conn` en la configuración. Ejemplo:
+```
+    upstream myapp1 {
+        least_conn;
+        server srv1.example.com;
+        server srv2.example.com;
+        server srv3.example.com;
+    }
+```
 
 ### Hash
 
 ### IP-Hash
 Se utiliza una función de Hash basada en la IP de los clientes para determinar qué servidor utilizar.
+
