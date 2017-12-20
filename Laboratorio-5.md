@@ -108,3 +108,28 @@ server {
 ```
 
 # Balanceo de carga
+
+Para el balanceo de carga se configuró nginx en la primera máquina, agregando al proxypass la segunda máquina:
+* `/etc/nginx/conf.d/django.conf`
+```
+upstream django {
+    server 127.0.0.1:8000;
+    server 10.10.15.199:8000;
+}
+```
+Esta configuración utiliza el método de balanceo Round-Robin.
+
+## Métodos de balanceo de carga
+
+### Round-Robin
+Las requests a la aplicación son distribuidas en un estilo Round-Robin
+
+
+### Least Connections
+Al recibir una request esta se asigna al servidor que tenga menos conexiones activas en el momento.
+
+
+### Hash
+
+### IP-Hash
+Se utiliza una función de Hash basada en la IP de los clientes para determinar qué servidor utilizar.
