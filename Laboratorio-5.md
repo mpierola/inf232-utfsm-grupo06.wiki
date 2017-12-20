@@ -47,8 +47,8 @@ Al momento de utilizar variables de entorno Docker no carga las variables de ent
       context: .                                                                                                              
       dockerfile: ./Dockerfile                                                                                                
       args:                                                                                                                     
-        - ACCESS_ID=AKIAJFRHYDMB2M6D27LA                                                                                        
-        - ACCESS_KEY=SjCFJcCvNoS1ggrLD9TiELEPpucEfXjfPr0vU9zT 
+        - ACCESS_ID=<your_aws_access_key_id>                                                                                        
+        - ACCESS_KEY=<your_aws_secret_access_key> 
 ```
 
 * Dockerfile
