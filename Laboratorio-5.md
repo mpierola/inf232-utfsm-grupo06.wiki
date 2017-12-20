@@ -94,11 +94,12 @@ Para el balanceo de carga se configuró nginx en la primera máquina, agregando 
 * `/etc/nginx/conf.d/django.conf`
 ```
 upstream django {
+    ip_hash;
     server 127.0.0.1:8000;
     server 10.10.15.199:8000;
 }
 ```
-Esta configuración utiliza el método de balanceo Round-Robin.
+Esta configuración utiliza el método de balanceo ip_hash, para tener en consideración la persistencia de las conexiones.
 
 ## Métodos de balanceo de carga
 
@@ -145,4 +146,14 @@ upstream myapp1 {
     server srv3.example.com  down;
 }
 ```
+
+## Parámetros utilizados
+* max_fails
+Se dejó el valor por default: `max_fails=1`. Siendo este valor la cantidad de intentos de conexión al servidor fallidos que sucederán en el tiempo `fail_timeout` antes de considerar al servidor no disponible
+* fail_timeout
+Se dejó el valor por default: `fail_timeout=10`. Es el valor en el cual los intentos de conexión fallidos de `max_fails` ocurren.
+* slow_start
+El parámetro `slow_start` setea el tiempo en el que el servidor repondrá su peso desde 0 hasta el valor de `weight` luego de que el servidor vuelve a estar disponible. Su valor por default es 0, lo que significa que está desactivado.
+Para el caso del método de IP-Hash y de Hash, no se puede utilizar este parámetro.
+
 
