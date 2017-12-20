@@ -62,5 +62,27 @@ ENV AWS_SECRET_ACCESS_KEY=${ACCESS_KEY}
 ```
 
 # Django máquina secundaria
+Para instalar Django en la máquina secundaria primero se instaló Docker siguiendo los pasos descritos en [Instalar Docker](https://github.com/mpierola/inf232-utfsm-grupo06/wiki/Laboratorio-4#instalar-docker). Los archivos de Django se dejaron en el mismo path que en la máquina principal `/srv/www/project/inf232-utfsm-grupo06/`.
+Se configuró Docker para que la imagen de Django acceda a la base de datos de la primera máquina, por lo que el `docker-compose.yml` queda:
+```
+version: '2'
+services:
+  app:
+    environment:
+      DATABASE_URL: "postgres://app_user:changeme@<ip_privada_primera_maquina>:<puerto_db>/app_db"
+      DJANGO_MANAGEPY_MIGRATE: "on"
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        - ACCESS_ID=<your_aws_access_key_id>
+        - ACCESS_KEY=<your_aws_secret_access_key>
+    ports:
+      - "8000:8000"  
+```
+Por otro lado, se modifica la línea del Dockerfile:
+```
+RUN DATABASE_URL=postgres://app_user:changeme@<ip_privada_primera_máquina>:<puerto_db>/app_db  /venv/bin/python manage.py collectstatic --noinput
+```
 
 # Balanceo de carga
