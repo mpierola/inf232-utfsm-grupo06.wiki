@@ -85,7 +85,7 @@ Por otro lado, se modifica la línea del Dockerfile:
 RUN DATABASE_URL=postgres://app_user:changeme@<ip_privada_primera_máquina>:<puerto_db>/app_db  /venv/bin/python manage.py collectstatic --noinput
 ```
 
-Finalmente, se abrió el puerto `5432` () en el firewall de la máquina principal
+Finalmente, se abrió el puerto `5432` (base de datos) en el firewall de la máquina principal
 ```
 firewall-cmd --add-port=5432/tcp --zone=work --permanent
 ```
