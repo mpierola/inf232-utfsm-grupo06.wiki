@@ -285,17 +285,18 @@ mkdir /etc/nginx/conf.d/test.conf
 y lo modificamos para que se vea así:
 
 ```
-server {                                                                                                                    
-   listen       80;                                                                                                        
-   server_name  grupo06.mosorio.me;                                                                                                                                                                                                                                                                                                                                                                                                           
-   location / {                                                                                                                                                                                                   
-      root /srv/www/test;                                                                                                     
-      index  index.html;                                                                                                  
-   }                                                                                                                                                                                                                                                                                                                                                                       
-   error_page   500 502 503 504  /50x.html;                                                                                
-   location = /50x.html {                                                                                                      
-      root   /usr/share/nginx/html;                                                                                       
-   }                                                                                                                                                                                                                                           }  
+server {
+   listen       80;
+   server_name  grupo06.mosorio.me;
+   location / {
+      root /srv/www/test;
+      index  index.html;
+   }
+   error_page   500 502 503 504  /50x.html;
+   location = /50x.html {
+      root   /usr/share/nginx/html;
+   }
+}
 ```
 
 ## /etc/hosts
